@@ -17,3 +17,22 @@ data = (10, 20, 10, "Python", 5.5)#examples incliuding features
 
 print(data)
 
+
+
+a = ()#Empty tuple
+
+print(a)
+print(type(a))
+
+
+numbers = (10, 20, 30, 40)#Tuple with numbers
+
+print(numbers)
+
+names = ("Rahul", "Aman", "Rohit")#tuple with strings
+
+print(names)
+
+
+
+
