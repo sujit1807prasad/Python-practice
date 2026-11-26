@@ -1,0 +1,3 @@
+#we are going to learn python comments...
+print("Sujit prasad") #print() is used to display on the console.
+print("Badriprasad")
