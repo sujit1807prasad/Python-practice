@@ -115,9 +115,7 @@ print(numbers[::-1])
 
 #Example:
 
-numbers = (10, 20, 30, 40)#Example of tuple with numbers
-
-numbers[0] = 100
+numbers = (10, 20, 30, 40)#Example of tuple with numbers#numbers[0] = 100
 
 print(numbers)
 
@@ -140,11 +138,286 @@ b = (10, 20, 30)
 #- List = Mutable (changeable)
 #- Tuple = Immutable (not directly changeable)
 
+#Tuple Methods
+#Python tuples have only two built-in methods.
+#1. count()
+#The count() method counts how many times an element appears.
 
 
+#Syntax: tuple.count(element)
+#tuple_name.count(value)
+
+numbers = (10, 20, 10, 30, 10, 40)#Example of count() method
+
+result = numbers.count(10)
+
+print(result)
 
 
+#index()
+#The index() method returns the index of the first occurrence of an element.
 
+#Example:
 
+numbers = (10, 20, 30, 40, 50)
+
+result = numbers.index(30)
+
+print(result)
+
+#10. Tuple Built-in Functions
+#Python provides several useful functions that work with tuples.
+#Function	Purpose
+#len()	Counts elements
+#max()	Finds maximum
+#min()	Finds minimum
+#sum()	Adds numeric elements
+#sorted()	Returns a sorted list
+#any()	Checks if any element is truthy
+#all()	Checks if all elements are truthy
+
+#Examples:
+
+numbers = (10, 20, 30, 40, 50)
+
+print(len(numbers))
+print(max(numbers))
+print(min(numbers))
+print(sum(numbers))
+print(sorted(numbers))
+
+#Tuple Packing
+#Tuple packing means storing multiple values in a single tuple.
+
+#Example:
+student = (101, "Sujit", 85.5, "BCA")#Example of tuple packing
+print(student)
+
+#Tuple Unpacking
+#Tuple unpacking means assigning tuple elements to separate variables.
+
+#Example:
+student = (101, "Sujit", 85.5, "BCA")
+roll_no, name, marks, course = student
+
+print(roll_no)
+print(name)
+print(marks)
+print(course)
+
+#Important rule: The number of variables must match the number of tuple elements, unless you use starred unpacking.
+
+#Another example:
+a,b,c=(10,20,30)
+print("A=",a)
+print("B=",b)
+print("C=",c)
+
+#Advanced Tuple Unpacking (* Operator)
+#The * operator collects multiple remaining values into a list.
+
+#Example:
+
+numbers = (10, 20, 30, 40, 50, 60)
+
+a, *b, c = numbers
+
+print(a)
+print(b)
+print(c)
+
+#Another example:
+numbers = (10, 20, 30, 40, 50)
+
+first, *middle = numbers
+
+print(first)
+print(middle)
+
+#Looping Through a Tuple
+#You can access every tuple element using loops.
+
+#Method 1: Using for loop
+
+numbers = (10, 20, 30, 40, 50)
+
+for x in numbers:
+    print(x)
+
+#Method 2: Using while loop
+numbers = (10, 20, 30, 40, 50)
+
+i = 0
+
+while i < len(numbers):
+    print(numbers[i])
+    i += 1
+
+#Method 3: Using enumerate()
+#The enumerate() function gives both the index and value.
+
+names = ("Rahul", "Aman", "Rohit")
+for index, name in enumerate(names):    
+ print(index, name)
+
+ #Checking Elements in a Tuple
+#You can use the in and not in operators.
+
+#Example:
+
+numbers = (10, 20, 30, 40, 50)
+
+print(30 in numbers)
+print(100 in numbers)
+print(100 not in numbers)
+
+#Tuple Concatenation
+#Concatenation means joining two or more tuples.
+
+#We use the + operator.
+
+#Example:
+a = (10, 20, 30)
+b = (40, 50, 60)
+
+result = a + b
+
+print(result)
+
+#Another example:
+fruits = ("Apple", "Banana")
+vegetables = ("Potato", "Tomato")
+
+result = fruits + vegetables
+
+print(result)
+
+#Tuple Repetition
+#You can repeat tuple elements using the * operator.
+
+#Example:
+
+numbers = (10, 20, 30)
+result = numbers * 3
+print(result)
+
+#Nested Tuples
+#A nested tuple means a tuple inside another tuple.
+data = (
+    (101, "Rahul"),
+    (102, "Aman"),
+    (103, "Rohit")
+)
+
+print(data)
+#Accessing nested tuple elements:
+students = (
+    (101, "Rahul", 85),
+    (102, "Aman", 90),
+    (103, "Rohit", 75)
+)
+
+print(students[0])
+print(students[0][1])
+print(students[1][2])
+#Explanation:
+#- students[0] accesses the first inner tuple.
+#- students[0][1] accesses Rahul.
+#- students[1][2] accesses Aman's marks.
+
+#Converting List into Tuple
+#You can convert a list into a tuple using tuple().
+
+numbers = [10, 20, 30, 40]
+
+result = tuple(numbers)
+
+print(result)
+print(type(result))
+
+#Converting Tuple into List
+#You can convert a tuple into a list using list().
+numbers = (10, 20, 30, 40)
+
+result = list(numbers)
+
+print(result)
+print(type(result))
+
+#Why convert a tuple into a list?
+
+#Because tuples are immutable, but lists are mutable.
+
+#If you need to add, remove or modify elements, you can convert the tuple into a list.
+
+#Example:
+
+numbers = (10, 20, 30)
+
+temp = list(numbers)
+
+temp.append(40)
+
+numbers = tuple(temp)
+
+print(numbers)
+
+#Can We Change a Tuple Indirectly?
+#A tuple itself is immutable, but it can contain a mutable object such as a list.
+data = (10, 20, [30, 40])
+
+data[2].append(50)
+
+print(data)
+#Why does this work?
+
+#Because:
+#- The tuple structure cannot be changed.
+#- The list inside the tuple is mutable.
+#- We modified the list, not the tuple element itself.
+#However, you cannot replace data[2] with a different object.
+
+#Tuple Comparison
+#Python allows you to compare tuples using comparison operators.
+
+#Example:
+a = (10, 20, 30)
+b = (10, 20, 40)
+
+print(a == b)
+print(a != b)
+print(a < b)
+#Python compares tuples element by element, starting from the first position. It stops when it finds a difference.
+
+#Tuple Sorting
+#You can sort tuple elements using sorted().
+numbers = (50, 10, 40, 20, 30)
+
+result = sorted(numbers)
+
+print(result)
+
+#For descending order:
+numbers = (50, 10, 40, 20, 30)
+
+result = sorted(numbers, reverse=True)
+
+print(result)
+#Remember: sorted() returns a list. To get a tuple:
+numbers = (50, 10, 40, 20, 30)
+result = tuple(sorted(numbers))
+print(result)
+
+#Deleting a Tuple
+#You cannot delete individual tuple elements using del, because tuples are immutable.
+
+#But you can delete the entire tuple variable.
+
+#Example:
+numbers = (10, 20, 30)
+
+del numbers
+
+print(numbers)
 
 
