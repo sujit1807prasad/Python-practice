@@ -20,7 +20,7 @@ print(a ** b)
 
 #Comparison (Relational) Operators
 #Used to compare two values. The result is always True or False.
-Operator Meaning Example Result
+#Operator Meaning Example Result
 #== Equal to 10 == 10 True
 #!= Not equal 10 != 5 True
 #> Greater than 10 > 5 True

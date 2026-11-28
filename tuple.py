@@ -408,16 +408,258 @@ numbers = (50, 10, 40, 20, 30)
 result = tuple(sorted(numbers))
 print(result)
 
-#Deleting a Tuple
-#You cannot delete individual tuple elements using del, because tuples are immutable.
-
-#But you can delete the entire tuple variable.
-
-#Example:
-numbers = (10, 20, 30)
-
-del numbers
-
-print(numbers)
 
 
+
+#Now let's practice actual Python programs. These programs will improve your logical thinking.
+#Program 1: Print all elements of a tuple
+
+numbers = (10, 20, 30, 40, 50)
+for x in numbers:
+    print(x)
+
+#Program 2: Find the sum of tuple elements
+numbers = (10, 20, 30, 40, 50)
+
+total = 0
+
+for x in numbers:
+    total += x
+
+print("Sum =", total)
+
+#Program 3: Find the largest element
+numbers = (10, 50, 30, 80, 20)
+
+largest = numbers[0]
+
+for x in numbers:
+    if x > largest:
+        largest = x
+
+print("Largest =", largest)
+
+#Program 4: Find the smallest element
+numbers = (10, 50, 30, 80, 20)
+
+smallest = numbers[0]
+
+for x in numbers:
+    if x < smallest:
+        smallest = x
+
+print("Smallest =", smallest)
+
+#Program 5: Count even and odd numbers
+numbers = (10, 15, 20, 25, 30, 35)
+
+even = 0
+odd = 0
+
+for x in numbers:
+    if x % 2 == 0:
+        even += 1
+    else:
+        odd += 1
+
+print("Even numbers =", even)
+print("Odd numbers =", odd)
+
+#Program 6: Search an element in a tuplenumbers = (10, 20, 30, 40, 50)
+
+search = 30
+
+if search in numbers:
+    print("Element Found")
+else:
+    print("Element Not Found")
+
+#Program 7: Count occurrences of an element
+numbers = (10, 20, 10, 30, 10, 40)
+
+count = 0
+
+for x in numbers:
+    if x == 10:
+        count += 1
+
+print("Occurrences =", count)
+
+#Program 8: Reverse a tuple
+numbers = (10, 20, 30, 40, 50)
+
+reverse = numbers[::-1]
+
+print(reverse)
+
+#Program 9: Remove duplicates from a tuple
+numbers = (10, 20, 10, 30, 20, 40)
+
+result = tuple(dict.fromkeys(numbers))
+
+print(result)
+#This keeps the first occurrence of each element and preserves order.
+
+#Program 10: Find the second largest unique number
+numbers = (10, 50, 30, 80, 50, 20)
+
+unique = sorted(set(numbers))
+
+if len(unique) >= 2:
+    print("Second Largest =", unique[-2])
+else:
+    print("Second largest does not exist")
+
+#Program 11: Separate positive and negative numbers
+numbers = (10, -20, 30, -40, 50, -60)
+
+positive = []
+negative = []
+
+for x in numbers:
+    if x > 0:
+        positive.append(x)
+    elif x < 0:
+        negative.append(x)
+
+print("Positive =", tuple(positive))
+print("Negative =", tuple(negative))
+
+#Program 12: Find common elements between two tuples
+a = (10, 20, 30, 40)
+b = (30, 40, 50, 60)
+
+common = tuple(x for x in a if x in b)
+
+print(common)
+
+#Program 13: Swap two tuples
+a = (10, 20, 30)
+b = (40, 50, 60)
+
+a, b = b, a
+
+print("A =", a)
+print("B =", b)
+
+#Program 14: Find the frequency of every element
+numbers = (10, 20, 10, 30, 20, 10)
+
+for x in dict.fromkeys(numbers):
+    print(x, "=", numbers.count(x))
+
+#Program 15: Sort a tuple of tuples by marks
+students = (
+    ("Rahul", 85),
+    ("Aman", 95),
+    ("Rohit", 75),
+    ("Karan", 90)
+)
+
+result = tuple(sorted(students, key=lambda x: x[1]))
+
+print(result)
+#This uses lambda to sort students according to their marks.
+
+#Difference Between List and Tuple
+#List	Tuple
+#Uses []	Uses ()
+#Mutable	Immutable
+#More built-in methods	Only two built-in methods
+#Generally uses more memory	Generally uses less memory
+#Suitable for changeable data	Suitable for fixed data
+#Cannot be dictionary key	Can be dictionary key if all elements are hashable
+
+# List
+a = [10, 20, 30]
+a.append(40)
+
+# Tuple
+b = (10, 20, 30)
+# b.append(40)  # Error
+
+print(a)
+print(b)
+
+#Advanced Tuple Concepts
+#These concepts are useful when you start working on bigger Python projects.
+
+#A. Tuple as a dictionary key
+#Tuples containing only hashable elements can be used as dictionary keys.
+
+locations = {
+    (10, 20): "Point A",
+    (30, 40): "Point B"
+}
+
+print(locations[(10, 20)])
+
+#B. Using zip() with tuples
+#The zip() function combines corresponding elements from multiple iterables.
+names = ("Rahul", "Aman", "Rohit")
+marks = (85, 90, 75)
+
+result = tuple(zip(names, marks))
+
+print(result)
+
+#C. Using map() with tuples
+#The map() function applies a function to every element.
+numbers = (1, 2, 3, 4, 5)
+
+result = tuple(map(lambda x: x * x, numbers))
+
+print(result)
+
+#D. Using filter() with tuples
+#The filter() function selects elements that satisfy a condition.
+numbers = (10, 15, 20, 25, 30, 35)
+
+result = tuple(filter(lambda x: x % 2 == 0, numbers))
+
+print(result)
+
+#E. Using any() and all()
+#any() returns True if at least one element is truthy.
+
+#all() returns True if every element is truthy.
+
+a = (0, 10, 20)
+b = (10, 20, 30)
+
+print(any(a))
+print(all(a))
+print(any(b))
+print(all(b))
+
+#Time Complexity of Tuple Operations
+#Time complexity helps you understand how efficiently Python performs operations.
+#Operation	Time complexity
+#Access by index	O(1)
+#Slicing	O(k), where k is the slice length
+#Search using in	O(n)
+#count()	O(n)
+#index()	O(n)
+#Concatenation	O(n + m)
+#Iteration	O(n)
+#len()	O(1)
+
+#Here, n and m represent the number of elements in the tuples.
+
+#29. Real-Life Uses of Tuples
+#Where do we use tuples in actual Python programming?
+#1. Student records: Store roll number, name and marks.
+#2. Coordinates: Store latitude and longitude.
+#3. Database records: Represent a row of data.
+#4. Returning multiple values: Functions can return multiple results as a tuple.
+#5. Dictionary keys: Use hashable tuples for compound keys.
+#6. Fixed configurations: Store settings that should not be changed.
+#Example: Student record
+student = (101, "Rahul", "BCA", 85)
+
+roll, name, course, marks = student
+
+print("Roll No:", roll)
+print("Name:", name)
+print("Course:", course)
+print("Marks:", marks)
