@@ -343,3 +343,300 @@ print("123".isdigit())       # True
 print("abc".isalpha())       # True
 print("abc123".isalnum())    # True
 print("   ".isspace())       # True
+
+#18. String Formatting
+#String formatting allows you to insert variables and values into text.
+
+#There are three important methods.
+#A. Using f-strings (Recommended)
+name = "Rahul"
+age = 20
+
+print(f"My name is {name} and my age is {age}")
+
+#Why use f-strings?
+#- Easy to read
+#- Easy to write
+#- Supports calculations inside {}
+
+#Calculation inside f-string
+a = 10
+b = 20
+
+print(f"Sum = {a + b}")
+
+#B. Using format() method
+name = "Rahul"
+age = 20
+print("My name is {} and my age is {}".format(name, age))
+
+#C. Using % formatting
+name = "Rahul"
+age = 20
+print("My name is %s and my age is %d" % (name, age))
+
+#Symbol	Meaning
+#%s	String
+#%d	Integer
+#%f	Floating-point number
+#Modern Python tip: Prefer f-strings for most everyday formatting.
+
+#9. Escape Characters
+#Escape characters are special characters written using a backslash (\).
+#Escape	Meaning
+#\n	New line
+#\t	Tab
+#\\	Backslash
+#\'	Single quote
+#\"	Double quote
+
+#A. New line — \n
+print("Hello\nWorld")
+
+#B. Tab — \t
+print("Hello\tWorld")
+
+#C. Backslash — \\
+print("This is a backslash: \\")
+
+#D. Single quote — \'
+print('It\'s a beautiful day')
+
+#E. Double quote — \"
+print("He said \"Hello\"")
+
+#20. Raw Strings
+#A raw string treats backslashes mostly as literal characters instead of escape sequences.
+
+#We use r before the quotation mark.
+text = r"C:\Users\Student\Python"
+
+print(text)
+#Raw strings are useful when working with Windows paths and regular expressions.
+
+#Note: Raw strings still have limitations; for example, a raw string cannot end with an odd number of backslashes.
+
+#22. Looping Through Strings
+#You can use loops to access each character in a string.
+#A. Using for loop
+text = "Python"
+for char in text:
+    print(char)
+
+#B. Using while loop
+text = "Python"
+i = 0
+while i < len(text):
+    print(text[i])
+    i += 1
+
+#C.Using enumerate()
+#enumerate() gives you both the index and the character.
+text = "Python"
+
+for index, character in enumerate(text):
+    print(index, character)
+
+#Length() of a string
+text="Hello"
+print(len(text))
+
+#Example with spaces
+text = "Hello World"
+print(len(text))
+
+
+
+#F.. Aligning text
+name = "Python"
+
+print(f"{name:<10}")
+print(f"{name:>10}")
+print(f"{name:^10}")
+
+#Format|	Meaning
+#<	Left| alignment
+#>	Right| alignment
+#^	Center| alignment
+#"""24. String Method Cheat Sheet
+#Frequently used string methods for beginners and programmers
+#Method	Purpose	Example
+#upper()	Uppercase	"abc".upper()
+#lower()	Lowercase	"ABC".lower()
+#capitalize()	Capitalize first character	"hello".capitalize()
+#title()	Capitalize words	"hello world".title()
+#swapcase()	Swap case	"PyThOn".swapcase()
+#casefold()	Case-insensitive comparison preparation	"ABC".casefold()
+#strip()	Remove whitespace from both ends	" hi ".strip()
+#lstrip()	Remove whitespace from left	" hi".lstrip()
+#rstrip()	Remove whitespace from right	"hi ".rstrip()
+#replace()	Replace text	"hi".replace("i","o")
+#find()	Find substring or -1	"python".find("t")
+#index()	Find substring or raise error	"python".index("t")
+#count()	Count substring	"banana".count("a")
+#split()	Split into list	"a b".split()
+#join()	Join strings	" ".join(["a","b"])
+#startswith()	Check beginning	"Python".startswith("Py")
+#endswith()	Check ending	"Python".endswith("on")
+#isalpha()	Check letters	"abc".isalpha()
+#isdigit()	Check digits	"123".isdigit()
+#isalnum()	Check letters/digits	"abc123".isalnum()
+#isspace()	Check whitespace	" ".isspace()
+#islower()	Check lowercase	"abc".islower()."""
+
+#Program 1: Reverse a string
+text = input("Enter a string: ")
+
+reverse = text[::-1]
+
+print("Reverse =", reverse)
+
+#Program 2: Check palindrome
+#A palindrome is a word that reads the same forward and backward, such as madam.
+text = input("Enter a word: ")
+
+if text == text[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+
+#Program 3: Count vowels
+text = input("Enter a string: ")
+
+count = 0
+
+for ch in text.lower():
+    if ch in "aeiou":
+        count += 1
+
+print("Vowels =", count)
+
+#Program 4: Count consonants
+text = input("Enter a string: ")
+
+count = 0
+
+for ch in text.lower():
+    if ch.isalpha() and ch not in "aeiou":
+        count += 1
+
+print("Consonants =", count)
+
+#Program 5: Count digits
+text = input("Enter a string: ")
+
+count = 0
+
+for ch in text:
+    if ch.isdigit():
+        count += 1
+
+print("Digits =", count)
+
+#Program 6: Count uppercase and lowercase
+text = input("Enter a string: ")
+
+upper = 0
+lower = 0
+
+for ch in text:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+
+print("Uppercase =", upper)
+print("Lowercase =", lower)
+
+#Program 7: Count words
+text = input("Enter a sentence: ")
+
+words = text.split()
+
+print("Total words =", len(words))
+
+#Program 8: Remove spaces
+text = input("Enter a string: ")
+
+result = text.replace(" ", "")
+
+print("Without spaces =", result)
+
+#Program 9: Count frequency of a character
+text = input("Enter a string: ")
+ch = input("Enter a character: ")
+
+count = text.count(ch)
+
+print("Frequency =", count)
+
+#Program 10: Remove duplicate characters
+text = input("Enter a string: ")
+
+result = ""
+
+for ch in text:
+    if ch not in result:
+        result += ch
+
+print("Result =", result)
+
+#Program 11: Find the largest word
+text = input("Enter a sentence: ")
+
+words = text.split()
+
+largest = max(words, key=len)
+
+print("Largest word =", largest)
+print("Length =", len(largest))
+
+#Program 12: Count each character's frequency
+text = input("Enter a string: ")
+
+for ch in text:
+    if ch not in text[:text.index(ch)]:
+        print(ch, "=", text.count(ch))
+
+#Note: The above version works for basic examples but has limitations when duplicate-character positions and efficiency matter. A better general version is:
+text = input("Enter a string: ")
+
+frequency = {}
+
+for ch in text:
+    frequency[ch] = frequency.get(ch, 0) + 1
+
+for ch, count in frequency.items():
+    print(ch, "=", count)
+
+#Program 13: Check whether two strings are anagrams
+#Anagrams are words that contain the same letters in a different order, such as listen and silent.
+a = input("Enter first word: ")
+b = input("Enter second word: ")
+
+if sorted(a.lower()) == sorted(b.lower()):
+    print("Anagram")
+else:
+    print("Not Anagram")
+
+#Program 14: Reverse each word in a sentence
+text = input("Enter a sentence: ")
+
+words = text.split()
+
+result = []
+
+for word in words:
+    result.append(word[::-1])
+
+print(" ".join(result))
+
+#Program 15: Find the first non-repeating character
+text = input("Enter a string: ")
+
+for ch in text:
+    if text.count(ch) == 1:
+        print("First non-repeating character =", ch)
+        break
+else:
+    print("No non-repeating character")
