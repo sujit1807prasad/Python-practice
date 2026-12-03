@@ -330,3 +330,41 @@ km = float(km)
 meters = km * 1000
 
 print("Distance in meters =", meters)
+#9. Important Rules of Type Casting
+#1. input() always returns a string.
+#2. int(10.9) returns 10, not 11.
+#3. int("100") is valid.
+#4. int("hello") produces ValueError.
+#5. float("10.5") returns 10.5.
+#6. str(100) returns "100".
+#7. bool(0) returns False.
+#8. bool("") returns False.
+#9. bool("False") returns True.
+#10. set() removes duplicate elements.
+
+#8. Type Casting vs Type Conversion
+#These two terms are often used interchangeably in Python.
+#Type |	Meaning
+#Implicit conversion |	Python automatically changes the type
+#Explicit conversion (casting)|	Programmer manually changes the type
+
+# Implicit
+a = 10
+b = 5.5
+print(a + b)
+
+# Explicit
+x = "100"
+y = int(x)
+print(y)
+
+ #Advanced practice Example
+numbers = ["10", "20", "30", "40", "50"]
+
+result = []
+
+for num in numbers:
+    result.append(int(num))
+
+print(result)
+print(type(result[0]))
