@@ -352,3 +352,12 @@ elif year % 4 == 0:
 
 else:
     print("Not a leap year")
+
+#Important Difference Between Conditional Statements
+#Statement|	Purpose
+#if	Checks| one condition
+#if-else	|Chooses between two possibilities
+#if-elif-else|	Checks multiple conditions
+#Nested if	|Checks conditions inside other conditions
+#Ternary	|Writes a simple if-else in one line
+
