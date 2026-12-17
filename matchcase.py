@@ -117,3 +117,104 @@ match operator:
 
     case _:
         print("Invalid operator")
+
+#8. Match-Case with Conditions (Guards)
+#Python also allows conditions inside a case using the if keyword. These are called guards.
+
+#Example:
+number = 15
+
+match number:
+    case n if n > 0:
+        print("Positive number")
+
+    case n if n < 0:
+        print("Negative number")
+
+    case 0:
+        print("Zero")
+'''Explanation:
+- case n if n > 0: Matches a value and checks whether it is positive.
+- case n if n < 0: Checks whether it is negative.
+- case 0: Matches zero.
+Here, n captures the value being matched.'''
+
+#9. Match-Case with Lists
+#Python supports sequence patterns that can match lists and tuples.
+#Example:
+numbers = [10, 20]
+
+match numbers:
+    case [10, 20]:
+        print("Both numbers matched")
+
+    case [10, 30]:
+        print("Second number is 30")
+
+    case _:
+        print("No match found")
+#Another Example using variable capture:
+numbers = [10, 20, 30]
+
+match numbers:
+    case [a, b, c]:
+        print("First:", a)
+        print("Second:", b)
+        print("Third:", c)
+
+    case _:
+        print("Different list")
+
+#10. Match-Case with Dictionary
+#Match-case also supports dictionary patterns.
+student = {"name": "Rahul", "age": 20}
+
+match student:
+    case {"name": name, "age": age}:
+        print("Name:", name)
+        print("Age:", age)
+
+    case _:
+        print("Student information not found")
+'''Here, Python checks whether the dictionary contains the required keys and captures their values.'''
+
+'''11. Difference Between If-Else and Match-Case
+If-Else	Match-Case
+Uses if, elif, else	Uses match, case
+Checks conditions	Matches values or patterns
+Supports complex conditions	Supports structural pattern matching
+Available in older Python versions	Introduced in Python 3.10
+Uses else as default	Uses _ as wildcard'''
+# Example using if-else:
+number = 2
+
+if number == 1:
+    print("One")
+elif number == 2:
+    print("Two")
+else:
+    print("Other number")
+
+#Same example using match-case:
+number = 2
+
+match number:
+    case 1:
+        print("One")
+    case 2:
+        print("Two")
+    case _:
+        print("Other number")
+'''12. Important Rules of Match-Case
+1. Match-case was introduced in Python 3.10.
+2. The match statement must be followed by at least one case.
+3. Indentation is compulsory.
+4. The _ pattern is used as a wildcard.
+5. The | operator matches multiple alternatives.
+6. You can use if guards inside cases.
+7. Python executes the first matching case.
+8. There is no automatic fall-through between cases.
+9. Match-case does not require a break statement.
+10. Match-case can match complex structures like lists, tuples and dictionaries.'''
+
+
