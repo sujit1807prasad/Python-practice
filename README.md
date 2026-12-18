@@ -1,5 +1,7 @@
 # Here we are learning python from basic to advanced
 
+#Today we are going to learn dictionaries in python.
+
 Negative indexing
 
 Negative indexing starts from the right side.
