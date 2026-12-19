@@ -1,4 +1,14 @@
 # Here we are learning python from basic to advanced
+if not strs:
+            return ""
+
+        '''prefix = strs[0]
+        for s in strs[1:]:
+            while not s.startswith(prefix):
+                prefix = prefix[:-1]
+                if not prefix:
+                    return ""
+        return prefix'''
 
 #Today we are going to learn dictionaries in python.
 
