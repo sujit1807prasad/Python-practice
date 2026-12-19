@@ -510,3 +510,15 @@ isdisjoint()	Check no common elements
 intersection_update()	Update set with common elements
 difference_update()	Remove elements found in another set
 symmetric_difference_update()	Update with non-common elements'''
+
+'''21. Mini Project: Remove Duplicate Values from a List
+Let's create a small Python project using sets.'''
+numbers = [10, 20, 30, 10, 40, 20, 50, 30]
+
+print("Original List:", numbers)
+
+unique_numbers = set(numbers)
+
+print("After Removing Duplicates:", unique_numbers)
+
+print("Total Unique Numbers:", len(unique_numbers))
